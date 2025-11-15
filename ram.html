@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini E-Commerce Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">ShopEasy</div>
+    <nav class="main-nav">
+      <a href="#" data-route="home" class="active">Home</a>
+      <a href="#" data-route="products">Products</a>
+      <a href="#" data-route="contact">Contact Us</a>
+      <a href="#" data-route="about">About Us</a>
+    </nav>
+    <div class="actions">
+      <button id="btn-login">Login</button>
+      <button id="btn-register">Register</button>
+      <button id="btn-profile" style="display:none">Profile</button>
+      <button id="btn-logout" style="display:none">Logout</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- Views -->
+    <section id="view-home" class="view active">
+      <h1>Welcome to ShopEasy</h1>
+      <p>Your mini e-commerce demo portal.</p>
+      <div id="featured-products" class="products-grid"></div>
+    </section>
+
+    <section id="view-products" class="view">
+      <h1>Products</h1>
+      <div id="products-list" class="products-grid"></div>
+    </section>
+
+    <section id="view-contact" class="view">
+      <h1>Contact Us</h1>
+      <form id="contact-form" class="card">
+        <label>Name<input id="contact-name" required /></label>
+        <label>Email<input id="contact-email" type="email" required /></label>
+        <label>Message<textarea id="contact-message" rows="4" required></textarea></label>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <section id="view-about" class="view">
+      <h1>About Us</h1>
+      <p>ShopEasy is a demo e-commerce portal made for assignment purposes.</p>
+    </section>
+
+    <!-- Modals: Register / Login -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <button class="modal-close" id="modal-close">×</button>
+
+        <div id="modal-register" class="modal-panel">
+          <h2>Register</h2>
+          <form id="register-form" class="card">
+            <label>Full Name<input id="reg-name" required /></label>
+            <label>Email<input id="reg-email" type="email" required /></label>
+            <label>Password<input id="reg-password" type="password" required /></label>
+            <label>Confirm Password<input id="reg-password2" type="password" required /></label>
+            <div class="form-row">
+              <button type="submit">Create Account</button>
+            </div>
+            <div class="help">Already have account? <a href="#" id="show-login">Login</a></div>
+          </form>
+        </div>
+
+        <div id="modal-login" class="modal-panel hidden">
+          <h2>Login</h2>
+          <form id="login-form" class="card">
+            <label>Email<input id="login-email" type="email" required /></label>
+            <label>Password<input id="login-password" type="password" required /></label>
+            <div class="form-row">
+              <button type="submit">Login</button>
+            </div>
+            <div class="help">Don't have account? <a href="#" id="show-register">Register</a></div>
+          </form>
+        </div>
+
+        <div id="modal-profile" class="modal-panel hidden">
+          <h2>Your Account</h2>
+          <div id="profile-info" class="card"></div>
+          <h3>Orders</h3>
+          <div id="orders-list" class="card small-list"></div>
+          <h3>Wishlist</h3>
+          <div id="wishlist" class="card small-list"></div>
+          <h3>Your Reviews</h3>
+          <div id="user-reviews" class="card small-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Details / Reviews / Actions -->
+    <section id="product-details" class="view hidden">
+      <button id="back-to-products">← Back to products</button>
+      <div class="product-detail card">
+        <div id="pd-image" class="pd-image"></div>
+        <div class="pd-info">
+          <h2 id="pd-title"></h2>
+          <p id="pd-desc"></p>
+          <p class="price" id="pd-price"></p>
+          <div class="pd-actions">
+            <button id="add-to-cart">Add to Orders</button>
+            <button id="add-to-wishlist">Add to Wishlist</button>
+          </div>
+          <div class="pd-reviews">
+            <h3>Reviews</h3>
+            <div id="reviews-list"></div>
+            <form id="review-form" class="card">
+              <label>Rating
+                <select id="review-rating">
+                  <option value="5">5</option><option value="4">4</option><option value="3">3</option>
+                  <option value="2">2</option><option value="1">1</option>
+                </select>
+              </label>
+              <label>Comment<textarea id="review-text" rows="3" required></textarea></label>
+              <button type="submit">Submit Review</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reporting / Customer Care -->
+    <section id="view-support" class="view hidden">
+      <h1>Customer Care & Reporting</h1>
+      <div class="grid-2">
+        <form id="support-form" class="card">
+          <h3>Customer Care</h3>
+          <label>Name<input id="support-name" required/></label>
+          <label>Email<input id="support-email" type="email" required/></label>
+          <label>Issue<textarea id="support-issue" rows="4" required></textarea></label>
+          <button type="submit">Submit</button>
+        </form>
+        <form id="report-form" class="card">
+          <h3>Report an issue</h3>
+          <label>Type
+            <select id="report-type">
+              <option value="order">Order</option>
+              <option value="product">Product</option>
+              <option value="seller">Seller</option>
+            </select>
+          </label>
+          <label>Details<textarea id="report-details" rows="4" required></textarea></label>
+          <button type="submit">Report</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>© ShopEasy - Demo</small>
+    <div class="foot-links">
+      <a href="#" data-route="products">Products</a>
+      <a href="#" data-route="about">About</a>
+      <a href="#" data-route="contact">Contact</a>
+    </div>
+  </footer>
+
+<script src="ram.js"></script>
+</body>
+</html>
